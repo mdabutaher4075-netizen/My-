@@ -1,0 +1,28 @@
+name: 9Hits_Power_Bot
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Requirements
+        run: bash requirements.sh
+
+      - name: Run 9Hits Viewer
+        run: |
+          # ডাউনলোড এবং আনজিপ
+          curl -sL https://9hits.com/downloads/v3/9hits-viewer-linux-x64.tar.bz2 | tar -xj
+          
+          # ফাইল রান করার পারমিশন
+          chmod +x ./9hits-viewer-linux-x64/9hits-viewer
+          
+          # আপনার এপিআই কী দিয়ে সেশন রান
+          ./9hits-viewer-linux-x64/9hits-viewer --token=08aa8c374e5713f7a572bae472c75cc4 --allow-ca --session=s1 &
+          ./9hits-viewer-linux-x64/9hits-viewer --token=08aa8c374e5713f7a572bae472c75cc4 --allow-ca --session=s2
+          
+          # ৫-৬ ঘণ্টা সচল রাখার জন্য
+          sleep 21000
